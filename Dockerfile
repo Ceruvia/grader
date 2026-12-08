@@ -8,7 +8,7 @@
 
 # ---------- isolate ----------
 # Build tools (git, libcap-dev, libsystemd-dev, pkg-config) live only in this stage.
-FROM ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b AS isolate
+FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391 AS isolate
 
 # Ubuntu images delete downloaded packages after every apt run. Turn that off so the cache mounts work.
 RUN rm -f /etc/apt/apt.conf.d/docker-clean \
@@ -27,7 +27,7 @@ RUN git clone --depth 1 --branch v2.1 https://github.com/ioi/isolate.git /tmp/is
     make -j"$(nproc)" install DESTDIR=/out
 
 # ---------- base ----------
-FROM ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b AS base
+FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391 AS base
 
 ENV container=docker
 STOPSIGNAL SIGRTMIN+3
